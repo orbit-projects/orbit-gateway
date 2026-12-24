@@ -48,3 +48,39 @@ jobs:
       - run: ruff format --check src tests
       - run: mypy
       - run: python -m build
+      - name: Install built wheel and source archive into isolated targets
+        run: |
+          python -m pip install --no-deps --target "$RUNNER_TEMP/orbit-gateway-wheel" dist/*.whl
+          python -m pip install --no-deps --target "$RUNNER_TEMP/orbit-gateway-sdist" dist/*.tar.gz
+      - name: Import installed wheel outside the checkout
+        working-directory: ${{ runner.temp }}
+        env:
+          PYTHONPATH: ${{ runner.temp }}/orbit-gateway-wheel
+          ORBIT_ARCHIVE_TARGET: ${{ runner.temp }}/orbit-gateway-wheel
+        run: |
+          python -c '
+          import os
+          from pathlib import Path
+
+          import orbit_gateway
+
+          assert Path(orbit_gateway.__file__).resolve().is_relative_to(
+              Path(os.environ["ORBIT_ARCHIVE_TARGET"]).resolve()
+          )
+          '
+      - name: Import installed source archive outside the checkout
+        working-directory: ${{ runner.temp }}
+        env:
+          PYTHONPATH: ${{ runner.temp }}/orbit-gateway-sdist
+          ORBIT_ARCHIVE_TARGET: ${{ runner.temp }}/orbit-gateway-sdist
+        run: |
+          python -c '
+          import os
+          from pathlib import Path
+
+          import orbit_gateway
+
+          assert Path(orbit_gateway.__file__).resolve().is_relative_to(
+              Path(os.environ["ORBIT_ARCHIVE_TARGET"]).resolve()
+          )
+          '
