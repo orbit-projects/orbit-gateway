@@ -24,9 +24,10 @@ Optional SDKs and live-service tests are described by the package README. Do not
 
 ## Release readiness
 
-Orbit Gateway is an unpublished `0.1.0` alpha package. CI checks source builds on CPython 3.11–3.14,
-but does not install the resulting artifacts or publish them. A successful CI build is not evidence
-of artifact installation, release provenance, or deployed ingress behavior.
+Orbit Gateway is an unpublished `0.1.0` alpha package. CI checks the Python 3.11–3.14 matrix,
+dependency audit, and built wheel/source distribution, then installs each archive into an isolated
+target and imports it outside the checkout. These checks do not establish release provenance or
+deployed ingress behavior.
 
 Before a release:
 

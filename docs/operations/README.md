@@ -21,8 +21,10 @@ Use the package README's constructor and deployment examples. Store credentials 
 policy, bounded gzip response compression, and adaptive in-process handler admission. Core retains the middleware protocol, ASGI
 application, and middleware registration API; it does not bundle these policies.
 
+From the Orbit workspace root, install the unpublished packages from their local checkouts:
+
 ```bash
-pip install orbit-core orbit-gateway
+python -m pip install -e ./orbit-core -e ./orbit-gateway
 ```
 
 ```python

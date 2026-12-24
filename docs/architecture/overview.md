@@ -8,8 +8,10 @@ application, and middleware registration API; it does not bundle these policies.
 routing is handled by a separately operated Gateway API implementation such as NGINX Gateway
 Fabric, documented in the [deployment guide](../deployment/nginx-gateway-fabric.md).
 
+From the Orbit workspace root, install the unpublished packages from their local checkouts:
+
 ```bash
-pip install orbit-core orbit-gateway
+python -m pip install -e ./orbit-core -e ./orbit-gateway
 ```
 
 ```python
