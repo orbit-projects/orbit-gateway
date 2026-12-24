@@ -7,7 +7,8 @@ protocol, ASGI application, and middleware registration API; it does not bundle 
 an HTTP reverse-proxy server.
 
 ```bash
-pip install orbit-core orbit-gateway
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-core -e ./orbit-gateway
 ```
 
 ```python
