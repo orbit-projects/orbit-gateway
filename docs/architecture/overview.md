@@ -8,11 +8,7 @@ application, and middleware registration API; it does not bundle these policies.
 routing is handled by a separately operated Gateway API implementation such as NGINX Gateway
 Fabric, documented in the [deployment guide](../deployment/nginx-gateway-fabric.md).
 
-From the Orbit workspace root, install the unpublished packages from their local checkouts:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-gateway
-```
+Install this package and Orbit Core from the package sources configured for your application.
 
 ```python
 from orbit import Application, ApplicationConfig
@@ -73,7 +69,7 @@ Declared dependencies do not mean that optional providers or services are bundle
 
 ## Implementation layout
 
-Representative implementation files in this checkout:
+Representative implementation files:
 
 - `src/orbit_gateway/__init__.py`
 - `src/orbit_gateway/compression.py`
@@ -82,11 +78,10 @@ Representative implementation files in this checkout:
 
 ## Public contract and scope
 
-## Status
+## Compatibility
 
-This package is an unpublished v0.1.0-alpha review candidate. Its API may change before a stable
-release. The declared support range is Python 3.11 through 3.14. Local checks do not substitute for
-hosted CI or deployment validation.
+The package supports Python 3.11 through 3.14. Local checks do not substitute for hosted CI or
+deployment validation.
 
 Licensed under Apache-2.0.
 
