@@ -21,11 +21,7 @@ Use the package README's constructor and deployment examples. Store credentials 
 policy, bounded gzip response compression, and adaptive in-process handler admission. Core retains the middleware protocol, ASGI
 application, and middleware registration API; it does not bundle these policies.
 
-From the Orbit workspace root, install the unpublished packages from their local checkouts:
-
-```bash
-python -m pip install -e ./orbit-core -e ./orbit-gateway
-```
+Install this package and Orbit Core from the package sources configured for your application.
 
 ```python
 from orbit import Application, ApplicationConfig
@@ -67,11 +63,10 @@ cross-replica protection. Saturated admission returns `503` with a configured `R
 Core's ASGI runtime, not the middleware, rejects new requests during shutdown and drains active
 request tasks within its configured lifecycle window.
 
-## Status
+## Compatibility
 
-This package is an unpublished v0.1.0-alpha review candidate. Its API may change before a stable
-release. The declared support range is Python 3.11 through 3.14. Local checks do not substitute for
-hosted CI or deployment validation.
+The package supports Python 3.11 through 3.14. Local checks do not substitute for hosted CI or
+deployment validation.
 
 Licensed under Apache-2.0.
 

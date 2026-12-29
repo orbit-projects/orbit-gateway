@@ -6,10 +6,7 @@ NGINX Gateway Fabric deployment using Kubernetes Gateway API. Core retains the m
 protocol, ASGI application, and middleware registration API; it does not bundle these policies or
 an HTTP reverse-proxy server.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-core -e ./orbit-gateway
-```
+Install this package and Orbit Core from the package sources configured for your application.
 
 ```python
 from orbit import Application, ApplicationConfig
@@ -58,12 +55,10 @@ See the [changelog](CHANGELOG.md) for notable user-facing changes.
 
 ## Development
 
-The tests use `orbit-testing` to exercise the middleware through Core's ASGI protocol. In the Orbit
-workspace, install that sibling package before the gateway's development extra:
+The tests use the separate `orbit-testing` development package to exercise middleware through
+Core's ASGI protocol. Make the development package available from the configured source, then run:
 
 ```bash
-python -m pip install -e ../orbit-core
-python -m pip install -e ../orbit-testing
 python -m pip install -e '.[dev]'
 pytest
 ```
@@ -71,10 +66,9 @@ pytest
 `orbit-testing` is a development-only dependency; applications using this middleware do not need
 to install it.
 
-## Status
+## Scope
 
-This package is an unpublished v0.1.0-alpha review candidate. Its API may change before a stable
-release. The declared support range is Python 3.11 through 3.14. Use hosted workflow results for CI
-status. Unit tests do not establish proxy, cluster routing, or deployment behavior.
+The package supports Python 3.11 through 3.14. Unit tests do not establish proxy, cluster routing,
+or deployment behavior.
 
 Licensed under Apache-2.0.
