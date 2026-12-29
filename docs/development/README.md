@@ -15,10 +15,9 @@ ruff format --check src tests
 mypy
 ```
 
-The local CPython 3.11.14, 3.12.14, 3.13.15, and 3.14.7 runs each passed 48 tests, lint,
-formatting, strict type checks, dependency audit, and wheel/source builds. The audit skips editable
-workspace distributions; audit those sibling packages in their own repositories. Hosted CI and
-deployment validation remain separate release gates.
+Use hosted workflow results for CI status. The package's unit tests cover middleware behavior but
+do not establish proxy, cluster edge routing, or deployment behavior. Review dependency advisories
+against the current lockfile and assess each package in its own repository.
 
 Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
 

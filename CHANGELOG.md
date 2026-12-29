@@ -4,6 +4,8 @@ Notable user-facing changes are recorded here.
 
 ## Unreleased
 
+- Remove stale local test, lint, type-check, audit, and build results from the development guide.
+- Remove local check results from the package README.
 - Add opt-in ASGI middleware for bounded CORS policy, gzip response compression, and adaptive
   in-process handler admission.
 - Keep middleware registration in Core and cluster edge routing in an independently operated
