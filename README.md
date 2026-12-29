@@ -74,8 +74,7 @@ to install it.
 ## Status
 
 This package is an unpublished v0.1.0-alpha review candidate. Its API may change before a stable
-release. The declared support range is Python 3.11 through 3.14. Local CI-equivalent checks passed
-on CPython 3.11.14–3.14.7: 48 tests per version, Ruff lint/format, strict mypy, dependency audit,
-and wheel/source builds. Hosted CI and deployment validation remain release gates.
+release. The declared support range is Python 3.11 through 3.14. Use hosted workflow results for CI
+status. Unit tests do not establish proxy, cluster routing, or deployment behavior.
 
 Licensed under Apache-2.0.
