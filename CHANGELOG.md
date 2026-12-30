@@ -15,3 +15,5 @@ Notable user-facing changes are recorded here.
 - Keep middleware registration in Core and cluster edge routing in an independently operated
   Gateway API data plane. Admission limits are process-local and do not replace Core or proxy
   request limits.
+- Replace manifest and source-file inventories and generic operations/security guidance with the
+  middleware's actual CORS, compression, admission, and edge-routing boundaries.
