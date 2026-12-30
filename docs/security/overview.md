@@ -1,17 +1,23 @@
-# Orbit Gateway: security
+# Security
 
-## Package-specific security guidance
+## CORS
 
-The README does not define separate package-specific security guarantees. Follow the implemented API and provider documentation; do not infer security properties that are not documented and tested.
+Use exact trusted origins and the smallest required method and header allowlists. Do not combine
+wildcard origins with credentials. CORS controls browser access; it does not authenticate callers or
+replace route authorization. The middleware rejects duplicate Origin and ambiguous preflight policy
+fields instead of reflecting them.
 
-## Credentials and sensitive data
+## Compression and admission
 
-Use least-privilege credentials and a secret manager for provider secrets. Do not commit secrets, tokens, private keys, personal data, request bodies, raw provider errors, or opaque cursors. Enable TLS certificate verification for remote services unless package documentation gives a narrowly scoped local-development exception.
+Gzip changes response representation and is limited to eligible buffered text and JSON-like bodies.
+Review whether a route's content is suitable for compression, especially when secrets and
+attacker-controlled text share a response. The middleware does not provide response-size limits.
 
-## Vulnerability disclosure
+Adaptive concurrency is process-local overload control, not a security boundary or distributed
+quota. Keep the application hard request limit and edge proxy connection controls enabled.
 
-Follow the repository [security policy](../../SECURITY.md). Do not post vulnerability details in public issues. The policy describes private reporting alternatives without claiming that a hosting-platform setting is enabled.
+## Edge and reporting
 
-## Limits
-
-This page records source and package documentation, not an independent security audit. Validate the package, its provider SDKs, and its deployment configuration before production use.
+Use the edge controller to terminate TLS and apply network policy. The Python middleware does not
+provision certificates, authenticate services, or configure a cluster. Follow the repository
+[security policy](../../SECURITY.md) to report vulnerabilities.
